@@ -25,10 +25,18 @@ body {
 
 .header {
     border: 1px solid #000;
-}
-
-.header>h3 {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     padding: 16px;
+}
+.timer{
+    border-radius: 25px;
+    padding: 10px 20px;
+    background-color: #3d87c8;
+    color: #fff;
+}
+.header>h3 {
     font-size: 32px;
 }
 

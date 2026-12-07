@@ -124,6 +124,7 @@ const scoreScreenUI = document.querySelector(".score-screen");
 const scoreUI = document.querySelector(".score");
 const correctUI = document.querySelector(".correct-score");
 const wrongUI = document.querySelector(".wrong-score");
+const timerUI = document.querySelector(".timer");
 //setting initial index
 let quizIndex = 0;
 
@@ -135,8 +136,21 @@ let correctScore = 0;
 let wrongScore = 0;
 
 
+//timer function 
+const quizTimer = () => {
+    let second = 0;
+    let timerID = setInterval(() => {
+        second++
+        timerUI.innerHTML = `${second}`;
+        if (second === 40) {
+            console.log("inside if")
+            clearInterval(timerID);
+            nextBtnUI.disabled = false;
+            nextBtnUI.click();
+        }
+    }, 1000)
+}
 
-//quizRespnse function
 
 
 const quizRender = () => {
@@ -145,6 +159,9 @@ const quizRender = () => {
 
     //adding Options dynamic
     let options = quizQuestions[quizIndex].options
+
+    //start timer
+    quizTimer();
 
     //adding qCount
 
@@ -180,7 +197,7 @@ const quizRender = () => {
             let quizAnswer = quizQuestions[quizIndex].answer;
             //deciding score
             if (quizAnswer === userResponse.innerHTML) {
-                
+
                 //icnrement  score
                 score++
                 //icnrement correct score
@@ -203,10 +220,8 @@ const quizRender = () => {
     }
 
 }
+//initializing rendering states
 quizRender()
-
-
-
 
 const nextQuiz = () => {
 
@@ -224,10 +239,11 @@ const nextQuiz = () => {
         mainUI.style.display = "none";
         scoreScreenUI.style.display = "block";
     }
-}                                                                                                               
+}
 
 //setting event on next button
 nextBtnUI.addEventListener("click", nextQuiz)
+
 
 
 
