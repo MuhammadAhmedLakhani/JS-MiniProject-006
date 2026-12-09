@@ -157,12 +157,15 @@ const quizTimer = () => {
 
 const quizRender = () => {
    
-
     //adding Question dynamic
     questionUI.textContent = quizQuestions[quizIndex].question;
 
     //adding Options dynamic
     let options = quizQuestions[quizIndex].options;
+
+    //disabling next button 
+
+    nextBtnUI.disabled = true;
 
     //start timer
 
@@ -193,7 +196,7 @@ const quizRender = () => {
 
             //enabling next button
 
-            nextBtnUI.disabled = false
+            nextBtnUI.disabled = false;
 
             //disabling timer
 
