@@ -134,7 +134,7 @@ let score = 0;
 let correctScore = 0;
 //setting wrong score
 let wrongScore = 0;
-
+let count = 0;
 
 //timer function 
 const quizTimer = () => {
@@ -149,19 +149,25 @@ const quizTimer = () => {
             nextBtnUI.click();
         }
     }, 1000)
+    console.log("inside timer --> timer id", timerID)
+    return timerID;
 }
 
 
 
 const quizRender = () => {
+   
+
     //adding Question dynamic
     questionUI.textContent = quizQuestions[quizIndex].question;
 
     //adding Options dynamic
-    let options = quizQuestions[quizIndex].options
+    let options = quizQuestions[quizIndex].options;
 
     //start timer
-    quizTimer();
+
+    let id = quizTimer();
+
 
     //adding qCount
 
@@ -188,6 +194,11 @@ const quizRender = () => {
             //enabling next button
 
             nextBtnUI.disabled = false
+
+            //disabling timer
+
+            clearInterval(id);
+
 
             //stopping multiple clicks
 
@@ -219,13 +230,15 @@ const quizRender = () => {
         });
     }
 
+
 }
 //initializing rendering states
 quizRender()
 
 const nextQuiz = () => {
 
-    //INCREMENTING index
+    //INCREMENTING 
+    count++
     quizIndex++
 
     if (quizIndex < quizQuestions.length) {
@@ -233,8 +246,6 @@ const nextQuiz = () => {
         quizRender()
     }
     else {
-        console.log("sawal khatam")
-
 
         mainUI.style.display = "none";
         scoreScreenUI.style.display = "block";
